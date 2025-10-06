@@ -1,0 +1,106 @@
+/* Custom Fonts/Colors */
+:root {
+  --main-text-color: #4f5b4f; /* Darker Green/Gray for headings */
+  --green-bg: #6e946e; /* The primary accordion header background (Green) */
+  --light-bg: #f9f7f0; /* The light background for the content/section/answer body */
+  --body-text-color: #555555; /* Content text color */
+  --link-color: #6e946e; /* Color for the "Contact Us Now" link */
+}
+
+/* General Layout */
+.faq-section {
+  background-color: var(--light-bg);
+  padding: 80px 0;
+  font-family: 'Arial', sans-serif; /* Use your preferred font */
+}
+
+/* Headings and Links */
+.contact-link {
+  color: var(--link-color);
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.faq-heading {
+  color: var(--main-text-color);
+  font-size: 2.5rem;
+  font-weight: 600;
+  margin-bottom: 40px;
+}
+
+/* --- Custom Accordion Styling --- */
+.custom-accordion {
+  --bs-accordion-border-width: 0; 
+  --bs-accordion-bg: transparent;
+  /* Disable focus ring */
+  --bs-accordion-btn-focus-box-shadow: none; 
+}
+
+.custom-accordion-item {
+  margin-bottom: 12px;
+  border: none; /* Rely on button and body backgrounds for separation */
+  border-radius: 12px;
+  background-color: white; 
+  overflow: hidden; 
+}
+
+/* Default Accordion Button (Closed State) */
+.custom-accordion-button {
+  background-color: white;
+  color: var(--main-text-color);
+  font-weight: 500;
+  padding: 18px 25px; 
+  font-size: 1rem;
+  width: 100%;
+  border-radius: 12px; 
+  text-align: left;
+  box-shadow: none;
+  transition: all 0.2s ease-in-out; 
+  border: 1px solid #e0e0e0; /* Subtle border for closed items */
+}
+
+.custom-accordion-button.collapsed:hover {
+    background-color: #f5f5f5; /* Subtle hover effect on closed item */
+}
+
+
+/* Active/Open Question Button (The Green Header) */
+.custom-accordion-button.active-question {
+  background-color: var(--green-bg);
+  color: white !important;
+  font-weight: 600;
+  border-radius: 12px 12px 0 0 !important; /* Rounded top corners */
+  border-color: var(--green-bg);
+}
+
+/* Question Number Styling */
+.question-number {
+  font-weight: bold;
+  margin-right: 10px;
+  min-width: 30px; 
+}
+
+/* Caret/Toggle Icon Customization */
+/* Icon color for closed state (dark gray) */
+.custom-accordion-button::after {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%234f5b4f'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e") !important;
+}
+
+/* Icon color and rotation for open state (white) */
+.custom-accordion-button.active-question::after {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23fff'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e") !important;
+  transform: rotate(180deg); 
+}
+
+/* Accordion Body (The Answer Content) */
+.custom-accordion-body {
+  padding: 25px 25px 40px 25px;
+  background-color: var(--light-bg);
+  color: var(--body-text-color);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  border-radius: 0 0 12px 12px; /* Rounded bottom corners */
+}

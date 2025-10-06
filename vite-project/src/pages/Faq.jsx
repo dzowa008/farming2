@@ -13,6 +13,8 @@ import Testimonials from "../component/testinonials.jsx";
 import Farming from "../component/farming.jsx";
 import AgriculturalBanner from "../component/smarta.jsx";
 import FAQSection from "../component/faqask.jsx";
+import FAQContact from "../component/Faqcontact.jsx";
+import Footer from '../component/Footer.jsx'
 
 const FaqPage = () => {
     return (
@@ -26,6 +28,8 @@ const FaqPage = () => {
             <AgriculturalBanner/>
             <Testimonials/> */}
             <FAQSection/>
+            <FAQContact/>
+            <Footer/>
         </div>
     );
 };
